@@ -5,6 +5,10 @@
 ### Road Trips
 I love driving and I love road trips especially in old vehicles. But my truck (1948 F250 with 6.9L diesel engine) has a terrible fuel economy and only seats 3. I get ~15 mpg going 70-75 mph and the highest I’ve ever got to a tank is around 19. This means road trips get expensive for gas and I feel bad for my environmental impact. Going slower would get significantly better mileage as would swapping in an overdrive transmission.
 
+Additonally, I've been getting an itch to explore more.
+It's ambitious, but I would like to be able to use the hybrid as a platform to travel and work remotely out of for weeks or more at a time so that I can go on outdoor adventures after work or on the weekend.
+This doesn't have a significant impact on the technical details of the hybrid conversion, but it does bias the vehicle choice towards larger SUVs or trucks that can have a camper mounted.
+
 ### Hybrid Conversion
 I’ve also wanted to do a hybrid vehicle conversion for a long time just because I think it’s really cool to integrate modern technology into an older platform and I really enjoy thinking of the energy balance between ICE, motor, and battery.
 
@@ -61,6 +65,9 @@ The following requirements indicate the characteristics that the vehicle shall h
 | FR-24 | The total cost for the project (excluding the value of personal labor) shall not exceed $20k USD |
 | FR-25 | The total cost for the project (excluding the value of personal labor) shall not exceed $20k USD |
 | FR-26 | The ICE used shall run on diesel |
+| FR-27 | Vehicle shall have space for a flat surface for sleeping that is at least 6 ft long and 3 ft wide |
+| FR-28 | Vehicle shall have space for a chair and table which allows ergonomic seating while using a laptop. An ergonomic seating positition is one where is is possible to sit with back upright or slightly reclined, thighs parallel to the floor, a near 90 degree bend at the knees with feet flat on the floor, shoulders relaxed, and forearms parallel to the table. The chair does not have to be a legal sitting position while driving.
+
 
 ### Non-Functional Requirements
 
@@ -75,7 +82,7 @@ The following requirements indicate the characteristics that the vehicle shall h
 | NFR-7 | It shall be possible to drive in EV only mode between 5C and 25C ambient temperatures |
 | NFR-8 | It shall be possible to drive continuously in hybrid mode between -40C and 50C ambient temperatures |
 | NFR-9 | Exterior and interior lighting and indicators must be able to run continuously regardless of drive mode |
-| NFR-10 | Climate control must be able to run continuously regardless of drive mode |
+| NFR-10 | Climate control shall be able to run continuously regardless of drive mode |
 
 ### Constraints
 
