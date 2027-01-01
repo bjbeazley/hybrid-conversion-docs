@@ -2,7 +2,213 @@
 
 This document is a high level design document for the powertrain.
 It documents the decisions made regarding major components like the engine, transmission, and electric motor, as well as the reasoning behind those decisions.
+High voltage battery placement is partially in scope of this module but exact placement and detailed design are covered by [High Voltage Architecture](system_design/high_voltage_architecture.md).
+
+
 Detailed design documents will elaborate on implementation specifics at a later date.
+
+## Drivetrain Layout
+
+The IH Travelall/Travelette was available in rear wheel drive and all wheel drive models.
+The all wheel drive model is shown below.
+
+<figure markdown="span">
+  ![Stock 4WD Travelall Drivetrain](images/travelall_awd_drivetrain.png)
+  <figcaption>Stock 4WD Travelall Drivetrain</figcaption>
+</figure>
+
+The best place to put an electric motor is aft of the transfer case.
+This allows the electric motor to power the rear wheels in EV mode, rear wheel drive (needs transfer case that is lubricated by rear output shaft spinning) or four wheel drive using hybrid electric and ICE power, and depending on how the electric motor is connected to the drivetrain may allow the ICE to power the front wheels in the event of an electric motor failure.
+
+EV motors usually operate at much higher RPM than ICE engines.
+Typically EV motors are integrated into a transaxle that includes a single speed reduction gearbox and differential to step down the low torque and high RPM of the motor to the high torque low RPM required at the wheels.
+However, attaching an electric motor inline into a driveshaft requires the motor RPM to be stepped down to the driveshaft RPM (typically 3-4x the wheel RPM) and the differential must be removed or disabled.
+There are two straightforward ways this can be done.
+
+1. **Use a 4x4 transfer case and use what would normally be the front output as the electric motor input**
+
+    This requires careful selection and potentially modification of the transfer case.
+    Most transfer cases use helical gears which generate a thrust force when loaded. Changing the orientation of the transfer case and using what was intended to be an output as an input or vice versa can change the direction of thrust forces within the transfer case.
+    Some transfer cases may have bearings which support thrust in either direction but many don't.
+    Additionally, some chain driven or forced lubrication transfer cases may be sensitive to direction changes.
+
+    Besides gear and bearing loading concerns, an additional gear reduction box is most likely required to step the motor RPM down before entering the transfer case.
+    It may be possible to modify the transfer case to use the low range gears to step down the RPM from the motor, but that would require some analysis and / or testing to confirm transfer case reliability running continuously with an input at 6-10k RPM.
+    Options for gear reduction boxes are small manual transmissions left in a fixed gear, or specialty EV reduction boxes aimed at EV conversions.
+
+    Only EV motors which can be decoupled from their transaxle are well suited for this approach.
+    Some EV motor cases are designed to be mated directly to their reduction gearbox and require custom fabrication of a cover to use separately.
+
+2. **Modify an EV transaxle gear ratio and replace differential with spool**
+
+    This involves replacing the gears inside an EV transaxle or fabricating an alternative output shaft from an intermediate gear reduction stage.
+    Some EV motors like the Tesla LDU and Tesla model 3 have aftermarket gearing available specifically for EV conversions to change the reduction ratio from ~9:1 to ~3.55:1 so that it can be connected to a driveshaft instead of directly to the wheels.
+    In order to use the drive unit inline in a driveshaft the differential must be removed or disabled.
+    This can be done by machining a custom spool or by welding the spider gears.
+
+Approach 2 is clearly simpler, takes less space, and may be cheaper if a custom EV specific reduction gearbox is required to make packaging work.
+
+By combining information from various sources an approximate model of the Travelall frame and drivetrain was created for the purpose of determining motor placement.
+
+<figure markdown="span">
+  ![Travelall AWD drivetrain CAD](images/original_travelall_drivetrain_diagonal_view.png)
+  <figcaption>Travelall AWD drivetrain CAD</figcaption>
+</figure>
+
+The following figure shows empty locations within the frame rails classified by feasibility for motor placement.
+The green locations are ideal.
+They allow placement of an electric motor connected to the transfer case by a short jackshaft with a nearly 0° u-joint angle and makes use of a space which cannot fit many battery modules.
+The yellow locations are acceptable, if a motor cannot be made to fit in the green locations.
+The yellow locations eat into prime real-estate for a large battery pack or fuel tank.
+It may be required to modify crossmembers to make room for the jackshaft between the transfer case and motor.
+The red locations near the transmission are not suitable because it is too small to fit an electric motor capable of propelling a Travelall/Travelette and a reduction gearbox.
+It might be possible fit a motor if the transfer case is moved back, but this increases the angle of the rear driveshaft between the transfer case and rear axle, reducing u-joint life and makes it more difficult to add a front driveshaft in the future to convert four wheel drive.
+
+
+<figure markdown="span">
+  ![Possible Motor Locations](images/top_view_motor_location.png)
+  <figcaption>Possible Motor Locations</figcaption>
+</figure>
+
+
+## Electric Motor Selection
+
+There are many electric [motors](https://openinverter.org/wiki/Motors) which are suitable for electric vehicle conversion. 
+Although any type of motor can work in theory, modern EVs use AC synchronous motors, generally permanent magnet synchronous motors (PMSMs) due to their high efficiency and power density. 
+Used motors from commercial electric vehicles are much more cost effective than sourcing an industrial motor. Additionally, there are a limited number of EV conversion specific motors like the NetGain Hyper9 motor.
+
+There are a small library of EV motors which the EV conversion community has figured out how to control.
+Only motors which have been successfully used in EV conversions will be considered for this project.
+
+### Tesla Model 3 Rear Drive Unit
+
+The [Tesla Model 3 rear drive unit](https://openinverter.org/wiki/Tesla_Model_3_Rear_Drive_Unit) is an IPMSM motor used in 2017-present Model 3s.
+It's common, and is still being made today.
+It is capable of producing over 200 kW and available for as little as $500 from scrap yards.
+The motor casting is integrated into the transaxle which includes a ~9:1 reduction ratio.
+This motor is an attractive option because although it can't be easily separated from it's transaxle, there are aftermarket reduction gears available from (Fellten)[https://shop.fellten.com/shop/tm3rdu-gs3541-tesla-model-3-rear-drive-unit-reduction-gearset-3-54-1-13829] to reduce the ratio to 3.54:1.
+If the differential is replaced by a spool or welded, the model 3 drive unit can be used inline with a driveshaft.
+
+The estimated cost of reduction gears is $2000.
+A spool would likely need to be custom machined which would likely run $1-2000.
+Alternatively welding the spider gears of the differential would be essentially free.
+If it's possible to weld the spider gears without preventing the drive unit from being disassembled later this is the preferred approach.
+
+<figure markdown="span">
+  ![Tesla Model 3 Rear Drive Unit](images/tesla_model_3_rear_drive_unit.jpg)
+  <figcaption>Tesla Model 3 Rear Drive Unit</figcaption>
+</figure>
+
+
+The model 3 drive unit fits cleanly within the frame and does not interfere with the use of four wheel drive.
+It may be possible to move the motor further towards the front of the vehicle to improve the rear driveshaft angle if a crossmember is modified.
+
+<figure markdown="span">
+  ![Drivetrain Model with Tesla Model 3 Motor](images/model3_drivetrain.png)
+  <figcaption>Drivetrain Model with Tesla Model 3 Motor</figcaption>
+</figure>
+
+### Tesla Model S LDU and SDU
+
+The Tesla Model S LDU (Large Drive Unit) and SDU (Small Drive Unit) fit within the frame.
+Reduction gears are available for the LDU, however the LDU is much larger, heavier, produces significantly more power than necessary, and has reliability concerns with older units.
+There are no reduction gear swaps available for the SDU.
+Having custom gears machined would likely cost over $3000 with considerable design work.
+The LDU and SDU are not going to be considered for these reasons.
+
+
+### Nissan Leaf EM57 Motor
+
+The [EM57](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the 2013-present nissan leaf is was capable of producing over 80 kW in all models (inverter limited).
+It is extremely common, available for ~$300 USD or less used, with a large knowledge base on EV forums.
+There are several companies which make brackets and adapter plates for EV conversion.
+It is capable of spinning at over 10,000 rpm and operates most efficiently at full load around 6000 rpm necessitating an additional gearbox.
+The EM57 is liquid cooled with the inverter directly mounted to the motor, although it is possible to relocate the inverter.
+
+<figure markdown="span">
+  ![EM57 Motor](images/em57.jpg)
+  <figcaption>EM57 Motor</figcaption>
+</figure>
+
+Unfortunately, the EM57 motor is difficult to fit between the frame rails and the rear driveshaft due to the inverter mounts and other mounting points on the motor casting which extend furthest from the motor centerpoint.
+It may be possible to trim / cut off parts of the motor but it is unknown how much trimming is possible before puncturing the cooling jacket.
+The lowest-risk placement option is to plan on placing the motor behind the rear axle connected by a long jackshaft. This may require crossmember modification and sacrificing some battery capacity.
+Another option would be fabricating a custom offset rear axle.
+
+<figure markdown="span">
+  ![Drivetrain Model with EM57](images/em57_drivetrain.png)
+  <figcaption>Drivetrain Model with EM57</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Drivetrain Model with EM57 Top View](images/em57_drivetrain_top_view.png)
+  <figcaption>Drivetrain Model with EM57 Top View</figcaption>
+</figure>
+
+
+### Nissan Leaf EM61 Motor
+
+The [EM61](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the first generation Nissan Leaf from 2010 to 2012 and was capable of producing 80 kW (inverter limited).
+It is almost identical in specs to the EM57 motor, although slightly heavier, and also needs a reduction gearbox between the motor and the driveshaft.
+The slimmer profile makes the EM61 easier in many cases to mount in EV conversion applications.
+It is common, although less so than the EM57 and similarly available for around $300 USD used with a large community of knowledge and aftermarket support.
+
+<figure markdown="span">
+  ![EM61 Motor](images/em61.png)
+  <figcaption>EM61 Motor with Adapter Plate</figcaption>
+</figure>
+
+The EM61 motor is slimmer than the EM57 motor due to the lack of integrated inverter.
+It is possible to fit the EM61 between the frame rail and driveshaft.
+
+<figure markdown="span">
+  ![Drivetrain Model with EM61](images/em61_drivetrain.png)
+  <figcaption>Drivetrain Model with EM61</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Drivetrain Model with EM61 Top View](images/em61_drivetrain_top_view.png)
+  <figcaption>Drivetrain Model with EM61 Top View</figcaption>
+</figure>
+
+### NetGain Hyper9 Motor
+
+The [NetGain HyPer 9](https://www.go-ev.com/motors-hyper.html) is a Synchronous Reluctance Internal Permanent Magnet (SRIPM) motor often used in EV conversion. It is  capable of producing 95 kW peak, and [41.5](https://www.go-ev.com/PDFs/HyPer_9_108V_Continuous_Performance.pdf) kW continuously.
+The HyPer 9 is capable of operating at up to 8000 rpm and reaches full power at 4000+ RPM so will need a reduction gearbox.
+Is is very compact with high availability of parts support.
+It is available new for ~\$3000 USD. Used, it is available for ~\$2-3k USD.
+
+<figure markdown="span">
+  ![HyPer9 Motor](images/hyper9.jpeg)
+  <figcaption>HyPer9 Motor</figcaption>
+</figure>
+
+The HyPer 9 motor is even slimmer than the EM61 motor.
+It is possible to fit the EM61 between the frame rail and driveshaft.
+
+<figure markdown="span">
+  ![Drivetrain Model with HyPer9](images/hyper9_drivetrain.png)
+  <figcaption>Drivetrain Model with HyPer9</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Drivetrain Model with HyPer9 Top View](images/hyper9_drivetrain_top_view.png)
+  <figcaption>Drivetrain Model with HyPer9 Top View</figcaption>
+</figure>2
+
+
+### Summary
+
+The Tesla Model 3 drive unit, EM61, and Hyper9 motors all fit within the frame.
+The Model 3 motor does not require repurposing a transfer case to fit a motor inline or a separate gear reduction box and a jackshaft nor does it interfere with keeping four wheel drive.
+It also uses the fewest number of drivetrain parts, universal joints etc. and has the fewest points of failure.
+There are no single points of failures which can prevent power from reaching at least one axle.
+Other options will require a second transfer case for four wheel drive which may be challenging to fit on the 119" wheelbase Travelall or a custom transfer case with two front and two rear outputs.
+Four wheel drive is not a requirement for this project but it is desirable.
+
+The Model 3 motor is the clear best choice.
+If there are unforeseen issues integrating the motor that make it no longer feasible, the EM61 motor will be used instead.
+
 
 ## Engine Selection
 
@@ -266,209 +472,6 @@ If the project uses a manual transmission, the NV4500 transmission will be used 
 #### Automatic
 
 If the project uses an automatic transmission, the 4L80 will be used because of the high overdrive gear, electronic shift control, and excellent reputation for reliability.
-
-
-## Drivetrain Layout
-
-The IH Travelall/Travelette was available in rear wheel drive and all wheel drive models.
-The all wheel drive model is shown below.
-
-<figure markdown="span">
-  ![Stock 4WD Travelall Drivetrain](images/travelall_awd_drivetrain.png)
-  <figcaption>Stock 4WD Travelall Drivetrain</figcaption>
-</figure>
-
-The best place to put an electric motor is aft of the transfer case.
-This allows the electric motor to power the rear wheels in EV mode rear wheel drive (needs transfer case that is lubricated by rear output shaft spinning) or four wheel drive using hybrid electric and ICE power, and depending on how the electric motor is connected to the drivetrain may allow the ICE to power the front wheels in the event of an electric motor failure.
-
-EV motors usually operate at much higher RPM than ICE engines.
-Typically EV motors are integrated into a transaxle that includes a single speed reduction gearbox and differential to step down the low torque and high RPM of the motor to the high torque low RPM required at the wheels.
-However, attaching an electric motor inline into a driveshaft requires the motor RPM to be stepped down to the driveshaft RPM (typically 3-4x the wheel RPM) and the differential must be removed or disabled.
-There are two straightforward ways this can be done.
-
-1. **Use a 4x4 transfer case and use what would normally be the front output as the electric motor input**
-
-    This requires careful selection and potentially modification of the transfer case.
-    Most transfer cases use helical gears which generate a thrust force when loaded. Changing the orientation of the transfer case and using what was intended to be an output as an input or vice versa can change the direction of thrust forces within the transfer case.
-    Some transfer cases may have bearings which support thrust in either direction but many don't.
-    Additionally, some chain driven or forced lubrication transfer cases may be sensitive to direction changes.
-
-    Besides gear and bearing loading concerns, an additional gear reduction box is most likely required to step the motor RPM down before entering the transfer case.
-    It may be possible to modify the transfer case to use the low range gears to step down the RPM from the motor, but that would require some analysis and / or testing to confirm transfer case reliability running continuously with an input at 6-10k RPM.
-    Options for gear reduction boxes are small manual transmissions left in a fixed gear, or specialty EV reduction boxes aimed at EV conversions.
-
-    Only EV motors which can be decoupled from their transaxle are well suited for this approach.
-    Some EV motor cases are designed to be mated directly to their reduction gearbox and require custom fabrication of a cover to use separately.
-
-2. **Modify an EV transaxle gear ratio and replace differential with spool**
-
-    This involves replacing the gears inside an EV transaxle or fabricating an alternative output shaft from an intermediate gear reduction stage.
-    Some EV motors like the Tesla LDU and Tesla model 3 have aftermarket gearing available specifically for EV conversions to change the reduction ratio from ~9:1 to ~3.55:1 so that it can be connected to a driveshaft instead of directly to the wheels.
-    In order to use the drive unit inline in a driveshaft the differential must be removed or disabled.
-    This can be done by machining a custom spool or by welding the spider gears.
-
-Approach 2 is clearly simpler, takes less space, and may be cheaper if a custom EV specific reduction gearbox is required to make packaging work.
-
-By combining information from various sources an approximate model of the Travelall frame and drivetrain was created for the purpose of determining motor placement.
-
-<figure markdown="span">
-  ![Travelall AWD drivetrain CAD](images/original_travelall_drivetrain_diagonal_view.png)
-  <figcaption>Travelall AWD drivetrain CAD</figcaption>
-</figure>
-
-The following figure shows empty locations within the frame rails classified by feasibility for motor placement.
-The green locations are ideal.
-They allow placement of an electric motor connected to the transfer case by a short jackshaft with a nearly 0° u-joint angle and makes use of a space which cannot fit many battery modules.
-The yellow locations are acceptable, if a motor cannot be made to fit in the green locations.
-The yellow locations eat into prime real-estate for a large battery pack.
-It may be required to modify crossmembers to make room for the jackshaft between the transfer case and motor.
-The red locations near the transmission are not suitable because it is too small to fit an electric motor capable of propelling a Travelall/Travelette and a reduction gearbox.
-It might be possible fit a motor if the transfer case is moved back, but this increases the angle of the rear driveshaft between the transfer case and rear axle, reducing u-joint life and makes it more difficult to add a front driveshaft in the future to convert four wheel drive.
-
-
-<figure markdown="span">
-  ![Possible Motor Locations](images/top_view_motor_location.png)
-  <figcaption>Possible Motor Locations</figcaption>
-</figure>
-
-
-### Electric Motor Selection
-
-There are many electric [motors](https://openinverter.org/wiki/Motors) which are suitable for electric vehicle conversion. 
-Although any type of motor can work in theory, modern EVs use AC synchronous motors, generally permanent magnet synchronous motors (PMSMs) due to their high efficiency and power density. 
-Used motors from commercial electric vehicles are much more cost effective than sourcing an industrial motor. Additionally, there are a limited number of EV conversion specific motors like the NetGain Hyper9 motor.
-
-There are a small library of EV motors which the EV conversion community has figured out how to control.
-Only motors which have been successfully used in EV conversions will be considered for this project.
-
-#### Tesla Model 3 Rear Drive Unit
-
-The [Tesla Model 3 rear drive unit](https://openinverter.org/wiki/Tesla_Model_3_Rear_Drive_Unit) is an IPMSM motor used in 2017-present Model 3s.
-It's common, and is still being made today.
-It is capable of producing over 200 kW and available for as little as $500 from scrap yards.
-The motor casting is integrated into the transaxle which includes a ~9:1 reduction ratio.
-This motor is an attractive option because although it can't be easily separated from it's transaxle, there are aftermarket reduction gears available from (Fellten)[https://shop.fellten.com/shop/tm3rdu-gs3541-tesla-model-3-rear-drive-unit-reduction-gearset-3-54-1-13829] to reduce the ratio to 3.54:1.
-If the differential is replaced by a spool or welded, the model 3 drive unit can be used inline with a driveshaft.
-
-The estimated cost of reduction gears is $2000.
-A spool would likely need to be custom machined which would likely run $1-2000.
-Alternatively welding the spider gears of the differential would be essentially free.
-If it's possible to weld the spider gears without preventing the drive unit from being disassembled later this is the preferred approach.
-
-<figure markdown="span">
-  ![Tesla Model 3 Rear Drive Unit](images/tesla_model_3_rear_drive_unit.jpg)
-  <figcaption>Tesla Model 3 Rear Drive Unit</figcaption>
-</figure>
-
-
-The model 3 drive unit fits cleanly within the frame and does not interfere with the use of four wheel drive.
-It may be possible to move the motor further towards the front of the vehicle to improve the rear driveshaft angle if a crossmember is modified.
-
-<figure markdown="span">
-  ![Drivetrain Model with Tesla Model 3 Motor](images/model3_drivetrain.png)
-  <figcaption>Drivetrain Model with Tesla Model 3 Motor</figcaption>
-</figure>
-
-#### Tesla Model S LDU and SDU
-
-The Tesla Model S LDU (Large Drive Unit) and SDU (Small Drive Unit) fit within the frame.
-Reduction gears are available for the LDU, however the LDU is much larger, heavier, produces significantly more power than necessary, and has reliability concerns with older units.
-There are no reduction gear swaps available for the SDU.
-Having custom gears machined would likely cost over $3000 with considerable design work.
-The LDU and SDU are not going to be considered for these reasons.
-
-
-#### Nissan Leaf EM57 Motor
-
-The [EM57](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the 2013-present nissan leaf is was capable of producing over 80 kW in all models (inverter limited).
-It is extremely common, available for ~$300 USD or less used, with a large knowledge base on EV forums.
-There are several companies which make brackets and adapter plates for EV conversion.
-It is capable of spinning at over 10,000 rpm and operates most efficiently at full load around 6000 rpm necessitating an additional gearbox.
-The EM57 is liquid cooled with the inverter directly mounted to the motor, although it is possible to relocate the inverter.
-
-<figure markdown="span">
-  ![EM57 Motor](images/em57.jpg)
-  <figcaption>EM57 Motor</figcaption>
-</figure>
-
-Unfortunately, the EM57 motor is difficult to fit between the frame rails and the rear driveshaft due to the inverter mounts and other mounting points on the motor casting which extend furthest from the motor centerpoint.
-It may be possible to trim / cut off parts of the motor but it is unknown how much trimming is possible before puncturing the cooling jacket.
-The lowest-risk placement option is to plan on placing the motor behind the rear axle connected by a long jackshaft. This may require crossmember modification and sacrificing some battery capacity.
-Another option would be fabricating a custom offset rear axle.
-
-<figure markdown="span">
-  ![Drivetrain Model with EM57](images/em57_drivetrain.png)
-  <figcaption>Drivetrain Model with EM57</figcaption>
-</figure>
-
-<figure markdown="span">
-  ![Drivetrain Model with EM57 Top View](images/em57_drivetrain_top_view.png)
-  <figcaption>Drivetrain Model with EM57 Top View</figcaption>
-</figure>
-
-
-#### Nissan Leaf EM61 Motor
-
-The [EM61](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the first generation Nissan Leaf from 2010 to 2012 and was capable of producing 80 kW (inverter limited).
-It is almost identical in specs to the EM57 motor, although slightly heavier, and also needs a reduction gearbox between the motor and the driveshaft.
-The slimmer profile makes the EM61 easier in many cases to mount in EV conversion applications.
-It is common, although less so than the EM57 and similarly available for around $300 USD used with a large community of knowledge and aftermarket support.
-
-<figure markdown="span">
-  ![EM61 Motor](images/em61.png)
-  <figcaption>EM61 Motor with Adapter Plate</figcaption>
-</figure>
-
-The EM61 motor is slimmer than the EM57 motor due to the lack of integrated inverter.
-It is possible to fit the EM61 between the frame rail and driveshaft.
-
-<figure markdown="span">
-  ![Drivetrain Model with EM61](images/em61_drivetrain.png)
-  <figcaption>Drivetrain Model with EM61</figcaption>
-</figure>
-
-<figure markdown="span">
-  ![Drivetrain Model with EM61 Top View](images/em61_drivetrain_top_view.png)
-  <figcaption>Drivetrain Model with EM61 Top View</figcaption>
-</figure>
-
-#### NetGain Hyper9 Motor
-
-The [NetGain HyPer 9](https://www.go-ev.com/motors-hyper.html) is a Synchronous Reluctance Internal Permanent Magnet (SRIPM) motor often used in EV conversion. It is  capable of producing 95 kW peak, and [41.5](https://www.go-ev.com/PDFs/HyPer_9_108V_Continuous_Performance.pdf) kW continuously.
-The HyPer 9 is capable of operating at up to 8000 rpm and reaches full power at 4000+ RPM so will need a reduction gearbox.
-Is is very compact with high availability of parts support.
-It is available new for ~\$3000 USD. Used, it is available for ~\$2-3k USD.
-
-<figure markdown="span">
-  ![HyPer9 Motor](images/hyper9.jpeg)
-  <figcaption>HyPer9 Motor</figcaption>
-</figure>
-
-The HyPer 9 motor is even slimmer than the EM61 motor.
-It is possible to fit the EM61 between the frame rail and driveshaft.
-
-<figure markdown="span">
-  ![Drivetrain Model with HyPer9](images/hyper9_drivetrain.png)
-  <figcaption>Drivetrain Model with HyPer9</figcaption>
-</figure>
-
-<figure markdown="span">
-  ![Drivetrain Model with HyPer9 Top View](images/hyper9_drivetrain_top_view.png)
-  <figcaption>Drivetrain Model with HyPer9 Top View</figcaption>
-</figure>
-
-
-#### Summary
-
-The Tesla Model 3 drive unit, EM61, and Hyper9 motors all fit within the frame.
-The Model 3 motor does not require repurposing a transfer case to fit a motor inline or a separate gear reduction box and a jackshaft nor does it interfere with keeping four wheel drive.
-It also uses the fewest number of drivetrain parts, universal joints etc. and has the fewest points of failure.
-There are no single points of failures which can prevent power from reaching at least one axle.
-Other options will require a second transfer case for four wheel drive which may be challenging to fit on the 119" wheelbase Travelall or a custom transfer case with two front and two rear outputs.
-Four wheel drive is not a requirement for this project but it is desirable.
-
-The Model 3 motor is the clear best choice.
-If there are unforeseen issues integrating the motor that make it no longer feasible, the EM61 motor will be used instead.
 
 ## Transfer Case Selection
 
