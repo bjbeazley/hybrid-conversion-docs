@@ -475,40 +475,35 @@ If the project uses an automatic transmission, the 4L80 will be used because of 
 
 ## Transfer Case Selection
 
-Some sort of transfer case is needed to split power between the electric motor and combustion engine.
-Normally part time 4x4 transfer cases are used to split torque from the engine to the front and rear axles.
-They are built to handle extreme loads because the transfer case handles engine torque multiplied by the first gear ratio of the transmission.
-In theory, it should be possible to connect one of the "outputs" on the transfer case to an electric motor allowing two inputs to power a single output shaft leading to the drive axle.
+Using an electric motor inline with the driveshaft aft of the transfer case allows the electric motor to power the wheels in EV-only mode with the transfer case in neutral.
+With the transfer case in neutral, the output shaft will still be spinning and its bearing will need lubrication.
+Most if not all gear driven transfer cases rely on splash lubrication and depend on the entire geartrain moving.
+Just the output shaft spinning is not enough.
+This may lead to early output bearing failure if the vehicle is driven in EV mode for long periods of time.
+Additionally, gear driven transfer cases usually use thick gear oils e.g. 80w-90 which results in higher parasitic losses.
 
-Because the electric motor is located to the rear of the transfer case the transfer case must have two input / outputs pointed to the rear of the vehicle.
-Ordinarily in a 4x4 vehicle the side of the transfer case with two input / outputs points to the front of the vehicle, so the transfer case would need to be reversed to face the other direction.
-Most transfer cases mount directly to the rear of a transmission via an adapter and are not possible to turn around without extensive work to fabricate an output housing on the usual input shaft.
-The exception are divorced transfer cases.
-A divorced transfer case means it was not mounted directly behind the transmission but instead connected via a short jackshaft and therefore has yokes or flanges on all input / output shafts.
+Chain driven transfer cases often have oil pumps to circulate ATF throughout the case.
+Some transfer cases drive the oil pump off the output shaft.
+This means it's safe to drive indefinitely in EV mode with the transfer case in neutral.
+Chain driven transfer cases typically use ATF which is less viscous than gear oil and typically has lower parasitic losses.
 
-4x4 International Travelalls/Travelettes came equipped with passenger drop transfer cases meaning the transfer case is offset to the passenger side when installed normally
-Reversing the transfer case would mean the electric motor would have to be offset to the drivers side
-This would work, but it prevents eventually converting the project to be four wheel drive (out of scope of this project but it would be nice to have the option).
-Some transfer cases are possible to modify to have two front and two rear inputs / outputs vs the usual two front one rear.
-There are also a couple aftermarket companies making transfer cases with two rear outputs for niche 6x6 vehicles.
-By keeping the electric motor mounted on the passenger side it leaves the door open for installing a "6x6" transfer case in the future to drive a front axle.
+The IH Travelall / Travelette has a passenger drop front axle.
+This is common in older 4x4s but rare in newer vehicles.
+To avoid having to swap axles a passenger drop transfer case will be used.
+Unlike the stock Travelall / Travelette which uses a divorced transfer case, a married transfer case will be used to reduce driveline length and provide space for the electric motor.
 
-To get an electric only drive mode with a reversed transfer case it must be possible to shift the transfer case into what would normally be a front wheel drive mode.
-This is generally not an option with transfer cases without a "twin stick" modification, meaning that the two outputs can be engaged independently.
-In general only gear driven transfer cases are possible to twin stick.
-Gear driven cases are usually less efficient than their chain driven counterparts due to the increased rotating mass and gear oil lubrication vs the lighter rotating mass and ATF in chain driven cases.
-Some OEMs spec ATF in their gear driven cases to improve efficiency.
+There are only a few options for a chain driven transfer case with an output shaft driven oil pump, that is passenger drop, and can be married to a NV4500 transmission.
+The NP241C is the only common OEM model, and there are custom transfer cases like the Atlas TC which can be configured with a flat tow option which adds an output shaft driven oil pump.
 
-Considering the need for a divorced, drivers drop, and twin stick modifiable transfer case there is one clear option: the NP205 used in 1970s Ford trucks.
-It is a gear driven transfer case with manual shift and optional 4x4 sensor.
-Aftermarket transfer cases would also work but are much more expensive than a used NP205.
-
+The NP241C will be used because it's significantly cheaper than a custom transfer case.
+Chevy NV4500s and NP241s both have 32 spline input / outputs and will mate together.
+A Dodge NV4500 will need an adapter to clock the transfer case correctly and potentially need an input gear swap since they came with different spline counts.
 
 ## Fuel Tank
 
 The IH Travelall/Travelette came from the factory with two fuel tank configurations. Some had a single large fuel tank between the frame rails behind the rear axle.
 The other option was two smaller "saddle" fuel tanks mounted on the outside of the frame rail near the center of the vehicle.
-The placement of the battery conflicts with the saddle tanks meaning that a rear gas tank is required.
+If the placement of the battery conflicts with gas tank(s) it will be relocated.
 
 <figure markdown="span">
   ![Rear Gas Tank](images/rear_gas_tank.png)
@@ -519,7 +514,6 @@ The placement of the battery conflicts with the saddle tanks meaning that a rear
 
 The most convenient path to route the exhaust is along the inside of the driver's side frame rail.
 To avoid letting exhaust fumes in to open windows the exhaust will be routed over the rear axle so that the tailpipe is behind all doors and retractable windows.
-The exhaust pipe will be directed to the outside of the frame once it clears the rear axle to give as much clearance to the battery as possible. In addition, heat shielding will be installed between the exhaust and the battery.
 The Cummins 4BT engine exhaust manifold is on the passenger side, so a crossover pipe will be required to direct the exhaust to the drivers side of the vehicle.
 The crossover pipe will be located near the bellhousing between the engine and transmission.
 
