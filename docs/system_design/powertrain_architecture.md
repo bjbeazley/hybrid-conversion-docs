@@ -20,7 +20,7 @@ It is available in 3-6 cylinder versions which share the same cylinder heads but
 The 4 cylinder version (F4L912) produces 51 kW (68 hp) which is sufficient for this project.
 It weighs 661 lbs dry. It does not need a radiator or coolant which gives this engine a weight and packaging advantage over similarly sized liquid cooled engines.
 However, without a water cooling jacket dampening combustion vibration, it is commonly reported that Deutz 912 engines are noisy.
-Additionally, when running vegetable oil as fuel, the engine coolant loop is often used to preheat the fuel to improve combustion, meaning a vegetable oil conversion on the Deutz 912 would need an external heater.
+Additionally, when running vegetable oil as fuel, the engine coolant loop is often used to preheat the fuel to improve combustion, meaning a vegetable oil conversion on the Deutz 912 would require routing engine oil to a heat exchanger or using an external heater.
 
 <figure markdown="span">
   ![Deutz F4L912](images/deutz_f4l912.jpg)
@@ -136,10 +136,10 @@ The AX-15 is rated for an input torque of 300 ft-lbs.
 All of the transmissions are have overdrive top gears and are able to withstand the torque of a diesel engine.
 This should result in excellent highway fuel economy since the engine RPMs can be kept below 2000 for fuel efficiency.
 
-The AX-15 is a promising option due to the much lighter weight than the NV4500. The main concern is the taller first gear compared to the NV4500. The high weight of a Travelall with the Cummins 4BT's 265 ft-lbs peak torque still makes it difficult to climb the steeper hills of San Francisco if the battery is dead without high differential gearing.
+The AX-15 is a promising option due to the much lighter weight than the NV4500. The main concern is the taller first gear compared to the NV4500. The high weight of a Travelall/Travelette with the Cummins 4BT's 265 ft-lbs peak torque still makes it difficult to climb the steeper hills of San Francisco if the battery is dead without high differential gearing.
 
 The steepest street in San Francisco is Bradford Street at at 41% grade ($\arctan(0.41) = 22.29 ^{\circ}$).
-Assuming the travelall weighs 6000 lbs or 2700 kg (batteries will increase the weight beyond stock) it would take $2700 kg * 9.81m/s^2 \times \sin(22.29^{\circ}) = 10046 N$ of force to go up the hill.
+Assuming the Travelall/Travelette weighs 6000 lbs or 2700 kg (batteries will increase the weight beyond stock) it would take $2700 kg * 9.81m/s^2 \times \sin(22.29^{\circ}) = 10046 N$ of force to go up the hill.
 Assuming 32" diameter tires the following table shows the maximum traction force at the road contact surface produced in first gear with several rear differential ratios assuming no drivetrain losses and using the peak torque of the Cummins 4BT of 265 ft-lbs.
 With the increased torque of the 4BT, the AX-15 is still limited in its ability to climb steep grades without high differential gearing.
 
@@ -252,7 +252,7 @@ The following tables show the traction force produced at the tire contact surfac
 |        3.73        |   4,024.0   |  17,898.9 |
 |        4.10        |   4,422.8   |  19,672.5 |
 
-All transmissions would be able to move the Travelall up SF's Bradford St with all rear axle ratios, with the exception of the 4L80 with 3.07 gearing.
+All transmissions would be able to move the Travelall/Travelette up SF's Bradford St with all rear axle ratios, with the exception of the 4L80 with 3.07 gearing.
 The E40D is the largest and heaviest, and being a Ford specific transmission doesn't have as much adapter support as the GM 4L60 and 4L80 so for that reason the E40D will not be used.
 The 4L60 is the smallest and lightest and would be the clear choice if it weren't for concerns over reliability.
 For that reason the 4L80 will be used, if this project uses an automatic transmission.
@@ -261,7 +261,7 @@ For that reason the 4L80 will be used, if this project uses an automatic transmi
 
 #### Manual
 
-If the project uses a manual transmission, the NV4500 transmission will be used behind the combustion engine because of the tall overdrive gear, and the low first gear that is able to get the Travelall up steep San Francisco hills.
+If the project uses a manual transmission, the NV4500 transmission will be used behind the combustion engine because of the tall overdrive gear, and the low first gear that is able to get the Travelall/Travelette up steep San Francisco hills.
 
 #### Automatic
 
@@ -270,7 +270,7 @@ If the project uses an automatic transmission, the 4L80 will be used because of 
 
 ## Drivetrain Layout
 
-The IH Travelall was available in rear wheel drive and all wheel drive models.
+The IH Travelall/Travelette was available in rear wheel drive and all wheel drive models.
 The all wheel drive model is shown below.
 
 <figure markdown="span">
@@ -278,9 +278,36 @@ The all wheel drive model is shown below.
   <figcaption>Stock 4WD Travelall Drivetrain</figcaption>
 </figure>
 
-The same type of transfer case used in the all wheel drive model can be used to tie an electric motor to a combustion engine so either can provide power to the wheels.
-The transfer case is already rated to handle many times more torque than any EV motor today, although a separate gear reduction box will be required to drop the motor RPM down enough to tie into the rear driveshaft.
-Some investigation was done into obtaining other gear splitter / hybrid gearboxes but they cost upwards of $10,000 compared to repurposing automotive gearboxes which can be obtained used for several hundred dollars, or may already be included in the donor vehicle.
+The best place to put an electric motor is aft of the transfer case.
+This allows the electric motor to power the rear wheels in EV mode rear wheel drive (needs transfer case that is lubricated by rear output shaft spinning) or four wheel drive using hybrid electric and ICE power, and depending on how the electric motor is connected to the drivetrain may allow the ICE to power the front wheels in the event of an electric motor failure.
+
+EV motors usually operate at much higher RPM than ICE engines.
+Typically EV motors are integrated into a transaxle that includes a single speed reduction gearbox and differential to step down the low torque and high RPM of the motor to the high torque low RPM required at the wheels.
+However, attaching an electric motor inline into a driveshaft requires the motor RPM to be stepped down to the driveshaft RPM (typically 3-4x the wheel RPM) and the differential must be removed or disabled.
+There are two straightforward ways this can be done.
+
+1. **Use a 4x4 transfer case and use what would normally be the front output as the electric motor input**
+
+    This requires careful selection and potentially modification of the transfer case.
+    Most transfer cases use helical gears which generate a thrust force when loaded. Changing the orientation of the transfer case and using what was intended to be an output as an input or vice versa can change the direction of thrust forces within the transfer case.
+    Some transfer cases may have bearings which support thrust in either direction but many don't.
+    Additionally, some chain driven or forced lubrication transfer cases may be sensitive to direction changes.
+
+    Besides gear and bearing loading concerns, an additional gear reduction box is most likely required to step the motor RPM down before entering the transfer case.
+    It may be possible to modify the transfer case to use the low range gears to step down the RPM from the motor, but that would require some analysis and / or testing to confirm transfer case reliability running continuously with an input at 6-10k RPM.
+    Options for gear reduction boxes are small manual transmissions left in a fixed gear, or specialty EV reduction boxes aimed at EV conversions.
+
+    Only EV motors which can be decoupled from their transaxle are well suited for this approach.
+    Some EV motor cases are designed to be mated directly to their reduction gearbox and require custom fabrication of a cover to use separately.
+
+2. **Modify an EV transaxle gear ratio and replace differential with spool**
+
+    This involves replacing the gears inside an EV transaxle or fabricating an alternative output shaft from an intermediate gear reduction stage.
+    Some EV motors like the Tesla LDU and Tesla model 3 have aftermarket gearing available specifically for EV conversions to change the reduction ratio from ~9:1 to ~3.55:1 so that it can be connected to a driveshaft instead of directly to the wheels.
+    In order to use the drive unit inline in a driveshaft the differential must be removed or disabled.
+    This can be done by machining a custom spool or by welding the spider gears.
+
+Approach 2 is clearly simpler, takes less space, and may be cheaper if a custom EV specific reduction gearbox is required to make packaging work.
 
 By combining information from various sources an approximate model of the Travelall frame and drivetrain was created for the purpose of determining motor placement.
 
@@ -295,7 +322,7 @@ They allow placement of an electric motor connected to the transfer case by a sh
 The yellow locations are acceptable, if a motor cannot be made to fit in the green locations.
 The yellow locations eat into prime real-estate for a large battery pack.
 It may be required to modify crossmembers to make room for the jackshaft between the transfer case and motor.
-The red locations near the transmission are not suitable because it is too small to fit an electric motor capable of propelling a Travelall and a reduction gearbox.
+The red locations near the transmission are not suitable because it is too small to fit an electric motor capable of propelling a Travelall/Travelette and a reduction gearbox.
 It might be possible fit a motor if the transfer case is moved back, but this increases the angle of the rear driveshaft between the transfer case and rear axle, reducing u-joint life and makes it more difficult to add a front driveshaft in the future to convert four wheel drive.
 
 
@@ -304,34 +331,57 @@ It might be possible fit a motor if the transfer case is moved back, but this in
   <figcaption>Possible Motor Locations</figcaption>
 </figure>
 
-### Reduction Gearbox
-
-The EV [TorqueBox](https://www.torquetrends.com/ev-torquebox) is the most commonly used EV reduction gearbox that is suitable for continuous operation at high RPM.
-Is has an extensive catalog of adapters available for common electric motors.
-Unfortunately it is expensive at ~$4000 USD, but there are limited options for gearboxes that are designed for high RPM operation.
-Common low cost alternative are using a manual transmission in first or second gear although this may lead to early failure of the transmission since the input shaft on most transmissions typically operates at much lower RPMs.
-Regardless, using a manual transmission as a reduction box for the electric motor would make it challenging to fit the motor + gearbox combination between the frame rail and driveshaft so the torquebox will be used for this conversion.
-
-<figure markdown="span">
-  ![Torque Trends EV TorqueBox](images/torque_box.jpg)
-  <figcaption>Torque Trends EV TorqueBox</figcaption>
-</figure>
 
 ### Electric Motor Selection
 
-
 There are many electric [motors](https://openinverter.org/wiki/Motors) which are suitable for electric vehicle conversion. 
 Although any type of motor can work in theory, modern EVs use AC synchronous motors, generally permanent magnet synchronous motors (PMSMs) due to their high efficiency and power density. 
-Used motors from commercial electric vehicles are generally more cost effective compared to sourcing an industrial motor. Additionally, there are a limited number of EV conversion specific motors like the NetGain Hyper9 motor.
+Used motors from commercial electric vehicles are much more cost effective than sourcing an industrial motor. Additionally, there are a limited number of EV conversion specific motors like the NetGain Hyper9 motor.
 
-Many commercial EVs have motors where the motor casting is integrated into the transaxle.
-The most useful motors will be those which can be separated from their transaxles such that they can fit alongside the rear driveshaft.
-The most suitable options are the Nissan EM57 / EM61 and the NetGain Hyper9 motors. 
+There are a small library of EV motors which the EV conversion community has figured out how to control.
+Only motors which have been successfully used in EV conversions will be considered for this project.
+
+#### Tesla Model 3 Rear Drive Unit
+
+The [Tesla Model 3 rear drive unit](https://openinverter.org/wiki/Tesla_Model_3_Rear_Drive_Unit) is an IPMSM motor used in 2017-present Model 3s.
+It's common, and is still being made today.
+It is capable of producing over 200 kW and available for as little as $500 from scrap yards.
+The motor casting is integrated into the transaxle which includes a ~9:1 reduction ratio.
+This motor is an attractive option because although it can't be easily separated from it's transaxle, there are aftermarket reduction gears available from (Fellten)[https://shop.fellten.com/shop/tm3rdu-gs3541-tesla-model-3-rear-drive-unit-reduction-gearset-3-54-1-13829] to reduce the ratio to 3.54:1.
+If the differential is replaced by a spool or welded, the model 3 drive unit can be used inline with a driveshaft.
+
+The estimated cost of reduction gears is $2000.
+A spool would likely need to be custom machined which would likely run $1-2000.
+Alternatively welding the spider gears of the differential would be essentially free.
+If it's possible to weld the spider gears without preventing the drive unit from being disassembled later this is the preferred approach.
+
+<figure markdown="span">
+  ![Tesla Model 3 Rear Drive Unit](images/tesla_model_3_rear_drive_unit.jpg)
+  <figcaption>Tesla Model 3 Rear Drive Unit</figcaption>
+</figure>
+
+
+The model 3 drive unit fits cleanly within the frame and does not interfere with the use of four wheel drive.
+It may be possible to move the motor further towards the front of the vehicle to improve the rear driveshaft angle if a crossmember is modified.
+
+<figure markdown="span">
+  ![Drivetrain Model with Tesla Model 3 Motor](images/model3_drivetrain.png)
+  <figcaption>Drivetrain Model with Tesla Model 3 Motor</figcaption>
+</figure>
+
+#### Tesla Model S LDU and SDU
+
+The Tesla Model S LDU (Large Drive Unit) and SDU (Small Drive Unit) fit within the frame.
+Reduction gears are available for the LDU, however the LDU is much larger, heavier, produces significantly more power than necessary, and has reliability concerns with older units.
+There are no reduction gear swaps available for the SDU.
+Having custom gears machined would likely cost over $3000 with considerable design work.
+The LDU and SDU are not going to be considered for these reasons.
+
 
 #### Nissan Leaf EM57 Motor
 
 The [EM57](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the 2013-present nissan leaf is was capable of producing over 80 kW in all models (inverter limited).
-It is extremely common, available for $1000 USD or less used, with a large knowledge base on EV forums.
+It is extremely common, available for ~$300 USD or less used, with a large knowledge base on EV forums.
 There are several companies which make brackets and adapter plates for EV conversion.
 It is capable of spinning at over 10,000 rpm and operates most efficiently at full load around 6000 rpm necessitating an additional gearbox.
 The EM57 is liquid cooled with the inverter directly mounted to the motor, although it is possible to relocate the inverter.
@@ -344,6 +394,7 @@ The EM57 is liquid cooled with the inverter directly mounted to the motor, altho
 Unfortunately, the EM57 motor is difficult to fit between the frame rails and the rear driveshaft due to the inverter mounts and other mounting points on the motor casting which extend furthest from the motor centerpoint.
 It may be possible to trim / cut off parts of the motor but it is unknown how much trimming is possible before puncturing the cooling jacket.
 The lowest-risk placement option is to plan on placing the motor behind the rear axle connected by a long jackshaft. This may require crossmember modification and sacrificing some battery capacity.
+Another option would be fabricating a custom offset rear axle.
 
 <figure markdown="span">
   ![Drivetrain Model with EM57](images/em57_drivetrain.png)
@@ -361,7 +412,7 @@ The lowest-risk placement option is to plan on placing the motor behind the rear
 The [EM61](https://en.wikipedia.org/wiki/Nissan_EM_motor) is a PMSM motor used in the first generation Nissan Leaf from 2010 to 2012 and was capable of producing 80 kW (inverter limited).
 It is almost identical in specs to the EM57 motor, although slightly heavier, and also needs a reduction gearbox between the motor and the driveshaft.
 The slimmer profile makes the EM61 easier in many cases to mount in EV conversion applications.
-It is common, although less so than the EM57 and similarly available for around $1000 USD used with a large community of knowledge and aftermarket support.
+It is common, although less so than the EM57 and similarly available for around $300 USD used with a large community of knowledge and aftermarket support.
 
 <figure markdown="span">
   ![EM61 Motor](images/em61.png)
@@ -406,11 +457,18 @@ It is possible to fit the EM61 between the frame rail and driveshaft.
   <figcaption>Drivetrain Model with HyPer9 Top View</figcaption>
 </figure>
 
+
 #### Summary
 
-The EM61 and Hyper9 motors are both able to fit in between the frame rail and the driveshaft which allows for the most efficient packaging and leaves the most room for a battery pack but EM61 is more powerful and cheaper, even when buying used.
-The EM61 will be used for this project.
-The Hyper9 will be a backup option if for an unforeseen reason the EM61 is found to not be possible during implementation.
+The Tesla Model 3 drive unit, EM61, and Hyper9 motors all fit within the frame.
+The Model 3 motor does not require repurposing a transfer case to fit a motor inline or a separate gear reduction box and a jackshaft nor does it interfere with keeping four wheel drive.
+It also uses the fewest number of drivetrain parts, universal joints etc. and has the fewest points of failure.
+There are no single points of failures which can prevent power from reaching at least one axle.
+Other options will require a second transfer case for four wheel drive which may be challenging to fit on the 119" wheelbase Travelall or a custom transfer case with two front and two rear outputs.
+Four wheel drive is not a requirement for this project but it is desirable.
+
+The Model 3 motor is the clear best choice.
+If there are unforeseen issues integrating the motor that make it no longer feasible, the EM61 motor will be used instead.
 
 ## Transfer Case Selection
 
@@ -425,7 +483,7 @@ Most transfer cases mount directly to the rear of a transmission via an adapter 
 The exception are divorced transfer cases.
 A divorced transfer case means it was not mounted directly behind the transmission but instead connected via a short jackshaft and therefore has yokes or flanges on all input / output shafts.
 
-4x4 International Travelalls came equipped with passenger drop transfer cases meaning the transfer case is offset to the passenger side when installed normally
+4x4 International Travelalls/Travelettes came equipped with passenger drop transfer cases meaning the transfer case is offset to the passenger side when installed normally
 Reversing the transfer case would mean the electric motor would have to be offset to the drivers side
 This would work, but it prevents eventually converting the project to be four wheel drive (out of scope of this project but it would be nice to have the option).
 Some transfer cases are possible to modify to have two front and two rear inputs / outputs vs the usual two front one rear.
@@ -445,7 +503,7 @@ Aftermarket transfer cases would also work but are much more expensive than a us
 
 ## Fuel Tank
 
-The IH Travelall came from the factory with two fuel tank configurations. Some had a single large fuel tank between the frame rails behind the rear axle.
+The IH Travelall/Travelette came from the factory with two fuel tank configurations. Some had a single large fuel tank between the frame rails behind the rear axle.
 The other option was two smaller "saddle" fuel tanks mounted on the outside of the frame rail near the center of the vehicle.
 The placement of the battery conflicts with the saddle tanks meaning that a rear gas tank is required.
 
@@ -475,13 +533,13 @@ The crossover pipe will be located near the bellhousing between the engine and t
 
 ## Steering
 
-The 1960s IH Travelalls may or may not have power steering.
+The 1960s IH Travelalls/Travelettes may or may not have power steering.
 As mentioned in [Vehicle Control Architecture](vehicle_control_architecture.md#steering), non power steering is acceptable and assist will not be added, at least for now.
-Travelalls may or may not have collapsible steering columns which is a safety concern so the steering column will be upgraded to use a collapsible column if not already equipped.
+Travelalls/Travelettes may or may not have collapsible steering columns which is a safety concern so the steering column will be upgraded to use a collapsible column if not already equipped.
 
 ## Brakes
 
-The 1960s Travelalls came with hydraulic drum brakes on all 4 wheels.
+The 1960s Travelalls/Travelettes came with hydraulic drum brakes on all 4 wheels.
 Depending on the year it may or may not have a dual circuit braking system which allows for partial brake function if either circuit fails compared to the old single circuit brakes which fail completely if any part of the system fails.
 Drum brakes if correctly adjusted have excellent braking ability and will be kept.
 If the donor vehicle has single circuit brakes they will be updated to dual circuit brakes.
@@ -489,7 +547,7 @@ If the donor vehicle has hydraulic power steering, hydroboost power steering may
 
 ### Parking Brake
 
-The Travelall may have a parking brake on the driveshaft rather than on the rear drum brakes like most other models.
+The Travelall/Travelette may have a parking brake on the driveshaft rather than on the rear drum brakes like most other models.
 A driveshaft parking brake will likely have to be removed as part of the conversion.
 If so, the rear drum brakes will be modified to include a parking brake cable.
 
